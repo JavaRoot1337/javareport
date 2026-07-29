@@ -1,0 +1,9 @@
+reports:
+  # kd (sec)
+  cooldown_time: 300
+  
+  # max chars
+  max_reason_length: 100
+  
+  # self rep
+  allow_self_reporting: true

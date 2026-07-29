@@ -1,0 +1,123 @@
+messages:
+  player:
+    report_sent: "&7Ваш репорт на игрока &b%reported_player%&7 был успешно отправлен!"
+    usage: "&7Использование: &b/report <никнейм> <причина>"
+    self_report_error: "&7Вы не можете отправить репорт на самого себя!"
+    player_not_found: "&7Игрок с ником &b%reported_player% &7не найден!"
+    cooldown_error: "&7Вы можете отправить следующий репорт через &b%time_left%&7 секунд."
+  
+  admin:
+    new_report_broadcast: "&7[REPORT] &b%reporter% &7отправил репорт на &b%reported_player% &7по причине: &f%reason%"
+    marked_in_progress: "&7Репорт #&b%report_id% &7отмечен как 'В обработке'"
+    marked_closed: "&7Репорт #&b%report_id% &7отмечен как 'Закрыт'"
+    report_deleted: "&7Репорт #&b%report_id% &7удален"
+    report_not_found: "&7Репорт с ID &b%report_id% &7не найден!"
+    processing_error: "&7Ошибка при обработке репорта!"
+
+  notifications:
+    enabled: true
+    reporter_messages:
+      in_progress: "&7[REPORT] &bВаш репорт #&f%report_id% &7взят в работу модератором &f%moderator%"
+      accepted: "&7[REPORT] &bВаш репорт #&f%report_id% &7принят. Причина: &f%reason%"
+      closed: "&7[REPORT] &bВаш репорт #&f%report_id% &7закрыт модератором &f%moderator%"
+      deleted: "&7[REPORT] &bВаш репорт #&f%report_id% &7удален модератором &f%moderator%"
+      
+  common:
+    no_permission: "&7У вас нет прав для использования этой команды!"
+    wrong_usage: "&7Неправильное использование команды!"
+
+gui:
+  main_menu_title: "Репорты - Страница %page%/%total_pages% - %filter%"
+  control_menu_title: "Управление репортом #%report_id%"
+  folder_menu_title: "Папка: %player% - Страница %page% - %filter%"
+  
+  status_colors:
+    new: "#FF0000"
+    in_progress: "#FFFF00"
+    closed: "#00FF00"
+    
+  messages:
+    actions:
+      marked_in_progress: "&7Репорт #&b%report_id% &7отмечен как 'В обработке'"
+      marked_closed: "&7Репорт #&b%report_id% &7отмечен как 'Закрыт'"
+      report_deleted: "&7Репорт #&b%report_id% &7удален"
+      report_not_found: "&7Репорт с ID &b%report_id% &7не найден!"
+      processing_error: "&7Ошибка при обработке репорта!"
+    
+    gui_elements:
+      back_button: "&eНазад"
+      previous_page_button: "&eПредыдущая страница (%page%)"
+      next_page_button: "&eСледующая страница (%page%)"
+      refresh_button: "&bОбновить"
+      all_filter: "&aВсе"
+      new_filter: "&cНовые"
+      in_progress_filter: "&eВ обработке"
+      closed_filter: "&aЗакрытые"
+      mark_in_progress: "&eОтметить как 'В обработке'"
+      mark_closed: "&aОтметить как 'Закрыт'"
+      delete_report: "&cУдалить репорт"
+      back_to_list: "&eНазад к списку"
+      teleport_to_reporter: "&fТелепорт к репортеру"
+      teleport_to_reported: "&fТелепорт к нарушителю"
+      teleport_to_location: "&fТелепорт к месту события"
+      
+  report_display:
+    item_name: "&6Репорт #%id%"
+    lore:
+      - "&7От кого: &f%reporter%"
+      - "&7На кого: &f%reported%"
+      - "&7Причина: &f%reason%"
+      - "&7Дата: &f%date%"
+      - "&7Статус: %status_color%%status%"
+      - "&7Обработал: &f%resolver%"
+    status_format:
+      new: "&cНовый"
+      in_progress: "&eВ обработке"
+      closed: "&aЗакрыт"
+      
+  folder_display:
+    material: CHEST
+    item_name: "&eРепорты на: &b%player%"
+    lore:
+      - "&7Всего репортов: &b%count%"
+      - "&7Новых: &c%new_count%"
+      - "&7В обработке: &e%progress_count%"
+      - "&7Закрытых: &a%closed_count%"
+      - ""
+      - "&eКликните, чтобы открыть"
+
+report_stats_gui:
+  title: "&8Статистика %moderator_name%"
+  info_item:
+    material: BOOK
+    slot: 13
+    name: "&bСтатистика модератора: &7%moderator_name%"
+    lore:
+      - "&7Закрыто репортов: &f%closed_reports%"
+      - "&7Принято в работу: &f%in_progress_reports%"
+      - "&7Всего обработано: &f%total_reports%"
+      - ""
+      - "&7Последнее взаимодействие: &f%last_interaction% (МСК)"
+      - ""
+      - "&7Период: &f%period%"
+      - "&7Нажмите ЛКМ для смены периода"
+  background:
+    material: BLACK_STAINED_GLASS_PANE
+    name: "&8"
+    slot: -1
+  time_periods:
+    all_time:
+      name: "За всё время"
+      format: "всё время"
+    month:
+      name: "За месяц"
+      format: "месяц"
+      days: 30
+    week:
+      name: "За неделю"
+      format: "неделя"
+      days: 7
+    day:
+      name: "За день"
+      format: "день"
+      days: 1

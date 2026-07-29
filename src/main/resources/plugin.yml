@@ -1,0 +1,32 @@
+name: JavaReports
+version: 26.1.2
+main: ru.javaroot.ReportsPlugin
+api-version: '26.1'
+author: JavaRoot
+description: Система репортов
+
+commands:
+  report:
+    description: Отправить репорт
+    usage: /report <никнейм> <причина>
+    aliases: [rep]
+  reports:
+    description: Меню репортов
+    usage: /reports
+    aliases: [reps]
+  reportsystem:
+    description: Консольный репорт
+    usage: /reportsystem <никнейм> <причина>
+  reportstats:
+    description: Статистика
+    usage: /reportstats <модератор>
+
+permissions:
+  reports.use:
+    default: true
+  reports.view:
+    default: op
+  reports.system:
+    default: op
+  reports.stats:
+    default: op

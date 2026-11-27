@@ -1,0 +1,31 @@
+name: JavaReports
+version: '${version}'
+main: ru.javaroot.JavaReports
+api-version: '1.21'
+folia-supported: true
+authors:
+  - JavaRoot
+website: https://github.com/JavaRoot1337/javareport
+description: Система репортов для Paper и Folia
+permissions:
+  reports.use:
+    description: Отправка репорта через /report
+    default: true
+  reports.view:
+    description: Просмотр меню репортов и уведомления о новых репортах
+    default: op
+  reports.manage:
+    description: Смена статуса и удаление репортов
+    default: op
+  reports.teleport:
+    description: Телепортация из меню управления репортом
+    default: op
+  reports.system:
+    description: Отправка системного репорта через /reportsystem
+    default: op
+  reports.stats:
+    description: Просмотр статистики модераторов
+    default: op
+  reports.admin:
+    description: Перезагрузка конфигов и администрирование
+    default: op

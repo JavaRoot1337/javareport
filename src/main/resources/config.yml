@@ -1,9 +1,21 @@
 reports:
-  # kd (sec)
+  # кд в сек (0 - выкл)
   cooldown_time: 300
-  
-  # max chars
+  # макс длина причины
   max_reason_length: 100
-  
-  # self rep
-  allow_self_reporting: true
+  # репорт на самого себя
+  allow_self_reporting: false
+  # удаление старых закрытых репортов в днях (0 - не удалять)
+  retention_days: 30
+  # интервал автоочистки в мин
+  cleanup_interval_min: 60
+  # подсказки причин в табкомплите
+  suggest_reasons:
+    - "чит"
+    - "гриф"
+    - "оск"
+    - "прочее"
+
+storage:
+  # имя файла sqlite в папке плагина
+  file: "database.db"

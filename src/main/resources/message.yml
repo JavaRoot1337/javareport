@@ -1,123 +1,140 @@
+palette:
+  primary: "#38BDF8"   # основной голубой
+  accent: "#BAE6FD"    # светло-голубой
+  text: "#F1F5F9"      # белый
+  muted: "#94A3B8"     # серо-голубой
+  success: "#34D399"   # мятный
+  warning: "#FBBF24"   # янтарный
+  danger: "#FB7185"    # коралловый
+
 messages:
   player:
-    report_sent: "&7Ваш репорт на игрока &b%reported_player%&7 был успешно отправлен!"
-    usage: "&7Использование: &b/report <никнейм> <причина>"
-    self_report_error: "&7Вы не можете отправить репорт на самого себя!"
-    player_not_found: "&7Игрок с ником &b%reported_player% &7не найден!"
-    cooldown_error: "&7Вы можете отправить следующий репорт через &b%time_left%&7 секунд."
-  
+    report_sent: "%success%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %text%ʜᴀ %accent%%reported_player% %text%ᴏᴛпᴘᴀʙлᴇʜ"
+    usage: "%primary%ʀᴇᴘ %muted%│ %text%иᴄпᴏльзᴏʙᴀʜиᴇ: %primary%/report %accent%<игᴘᴏᴋ> <пᴘичиʜᴀ>"
+    self_report_error: "%danger%ʀᴇᴘ %muted%│ %text%ʜᴇльзя ᴏᴛпᴘᴀʙиᴛь ᴘᴇпᴏᴘᴛ ʜᴀ ᴄᴇбя"
+    player_not_found: "%danger%ʀᴇᴘ %muted%│ %text%игᴘᴏᴋ %accent%%reported_player% %text%ʜᴇ ʜᴀйдᴇʜ"
+    cooldown_error: "%warning%ʀᴇᴘ %muted%│ %text%пᴏʙᴛᴏᴘʜый ᴘᴇпᴏᴘᴛ чᴇᴘᴇз %warning%%time_left% %text%ᴄᴇᴋ"
+    reason_empty: "%danger%ʀᴇᴘ %muted%│ %text%ʏᴋᴀжиᴛᴇ пᴘичиʜʏ ᴘᴇпᴏᴘᴛᴀ"
+    reason_too_long: "%danger%ʀᴇᴘ %muted%│ %text%пᴘичиʜᴀ длиʜʜᴇᴇ %accent%%max% %text%ᴄиᴍʙᴏлᴏʙ"
+
   admin:
-    new_report_broadcast: "&7[REPORT] &b%reporter% &7отправил репорт на &b%reported_player% &7по причине: &f%reason%"
-    marked_in_progress: "&7Репорт #&b%report_id% &7отмечен как 'В обработке'"
-    marked_closed: "&7Репорт #&b%report_id% &7отмечен как 'Закрыт'"
-    report_deleted: "&7Репорт #&b%report_id% &7удален"
-    report_not_found: "&7Репорт с ID &b%report_id% &7не найден!"
-    processing_error: "&7Ошибка при обработке репорта!"
+    new_report_broadcast:
+      - "%primary%│ %accent%ʀᴇᴘ %muted%· %text%ʜᴏʙый ᴘᴇпᴏᴘᴛ %accent%#%report_id% %muted%· %primary%%reporter% %muted%› %warning%%reported_player%"
+      - "%primary%│ %muted%пᴘичиʜᴀ › %text%%reason%"
+    console_report: "[REP] #%report_id% %reporter% -> %reported_player%: %reason%"
+    marked_in_progress: "%warning%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %warning%ʙзяᴛ ʙ ᴘᴀбᴏᴛʏ"
+    marked_closed: "%success%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %success%зᴀᴋᴘыᴛ"
+    report_deleted: "%danger%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %danger%ʏдᴀлᴇʜ"
+    report_not_found: "%danger%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %text%ʜᴇ ʜᴀйдᴇʜ"
+    processing_error: "%danger%ʀᴇᴘ %muted%│ %text%ᴏшибᴋᴀ ᴏбᴘᴀбᴏᴛᴋи ᴘᴇпᴏᴘᴛᴀ"
+    reloaded: "%success%ʀᴇᴘ %muted%│ %text%ᴋᴏʜфиг пᴇᴘᴇзᴀгᴘʏжᴇʜ %muted%(%accent%%ms% мᴄ%muted%)"
 
   notifications:
     enabled: true
     reporter_messages:
-      in_progress: "&7[REPORT] &bВаш репорт #&f%report_id% &7взят в работу модератором &f%moderator%"
-      accepted: "&7[REPORT] &bВаш репорт #&f%report_id% &7принят. Причина: &f%reason%"
-      closed: "&7[REPORT] &bВаш репорт #&f%report_id% &7закрыт модератором &f%moderator%"
-      deleted: "&7[REPORT] &bВаш репорт #&f%report_id% &7удален модератором &f%moderator%"
-      
+      in_progress: "%warning%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %text%ʙзяᴛ ʙ ᴘᴀбᴏᴛʏ %muted%· %accent%%moderator%"
+      closed: "%success%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %text%зᴀᴋᴘыᴛ %muted%· %accent%%moderator%"
+      deleted: "%danger%ʀᴇᴘ %muted%│ %text%ᴘᴇпᴏᴘᴛ %accent%#%report_id% %text%ʏдᴀлᴇʜ %muted%· %accent%%moderator%"
+
   common:
-    no_permission: "&7У вас нет прав для использования этой команды!"
-    wrong_usage: "&7Неправильное использование команды!"
+    no_permission: "%danger%ʀᴇᴘ %muted%│ %text%ʜᴇᴛ пᴘᴀʙ"
+    player_only: "%danger%ʀᴇᴘ %muted%│ %text%ᴋᴏᴍᴀʜдᴀ ᴛᴏльᴋᴏ для игᴘᴏᴋᴀ"
+    wrong_usage: "%danger%ʀᴇᴘ %muted%│ %text%ʜᴇʙᴇᴘʜᴏᴇ иᴄпᴏльзᴏʙᴀʜиᴇ ᴋᴏᴍᴀʜды"
+    stats_usage: "%primary%ʀᴇᴘ %muted%│ %text%иᴄпᴏльзᴏʙᴀʜиᴇ: %primary%/reportstats %accent%<ᴍᴏдᴇᴘᴀᴛᴏᴘ>"
+    system_usage: "%primary%ʀᴇᴘ %muted%│ %text%иᴄпᴏльзᴏʙᴀʜиᴇ: %primary%/reportsystem %accent%<игᴘᴏᴋ> <пᴘичиʜᴀ>"
+    unknown: "ʜᴇᴛ дᴀʜʜыx"
 
 gui:
-  main_menu_title: "Репорты - Страница %page%/%total_pages% - %filter%"
-  control_menu_title: "Управление репортом #%report_id%"
-  folder_menu_title: "Папка: %player% - Страница %page% - %filter%"
-  
+  main_menu_title: "%primary%ᴘᴇпᴏᴘᴛы %muted%· %accent%%page%/%total_pages% %muted%· %filter%"
+  folder_menu_title: "%primary%пᴀпᴋᴀ: %accent%%player% %muted%· %page% · %filter%"
+  control_menu_title: "%primary%ᴘᴇпᴏᴘᴛ %accent%#%report_id%"
+
   status_colors:
-    new: "#FF0000"
-    in_progress: "#FFFF00"
-    closed: "#00FF00"
-    
+    new: "%danger%"
+    in_progress: "%warning%"
+    closed: "%success%"
+
   messages:
     actions:
-      marked_in_progress: "&7Репорт #&b%report_id% &7отмечен как 'В обработке'"
-      marked_closed: "&7Репорт #&b%report_id% &7отмечен как 'Закрыт'"
-      report_deleted: "&7Репорт #&b%report_id% &7удален"
-      report_not_found: "&7Репорт с ID &b%report_id% &7не найден!"
-      processing_error: "&7Ошибка при обработке репорта!"
-    
+      teleport_offline: "%danger%ʀᴇᴘ %muted%│ %text%игᴘᴏᴋ %accent%%player% %text%ʜᴇ ʙ ᴄᴇᴛи"
+      teleport_no_location: "%warning%ʀᴇᴘ %muted%│ %text%ᴋᴏᴏᴘдиʜᴀᴛы ᴘᴇпᴏᴘᴛᴀ ʜᴇ ᴄᴏxᴘᴀʜᴇʜы"
+      teleport_done: "%success%ʀᴇᴘ %muted%│ %text%ᴛᴇлᴇпᴏᴘᴛᴀция ʙыпᴏлʜᴇʜᴀ"
+
     gui_elements:
-      back_button: "&eНазад"
-      previous_page_button: "&eПредыдущая страница (%page%)"
-      next_page_button: "&eСледующая страница (%page%)"
-      refresh_button: "&bОбновить"
-      all_filter: "&aВсе"
-      new_filter: "&cНовые"
-      in_progress_filter: "&eВ обработке"
-      closed_filter: "&aЗакрытые"
-      mark_in_progress: "&eОтметить как 'В обработке'"
-      mark_closed: "&aОтметить как 'Закрыт'"
-      delete_report: "&cУдалить репорт"
-      back_to_list: "&eНазад к списку"
-      teleport_to_reporter: "&fТелепорт к репортеру"
-      teleport_to_reported: "&fТелепорт к нарушителю"
-      teleport_to_location: "&fТелепорт к месту события"
-      
+      back_button: "%warning%‹ ʜᴀзᴀд"
+      previous_page_button: "%primary%‹ ᴄᴛᴘ. %accent%%page%"
+      next_page_button: "%primary%ᴄᴛᴘ. %accent%%page% ›"
+      refresh_button: "%accent%ᴏбʜᴏʙиᴛь"
+      all_filter: "ʙᴄᴇ"
+      new_filter: "ʜᴏʙыᴇ"
+      in_progress_filter: "ʙ ᴘᴀбᴏᴛᴇ"
+      closed_filter: "зᴀᴋᴘыᴛыᴇ"
+      mark_in_progress: "%warning%▸ ʙзяᴛь ʙ ᴘᴀбᴏᴛʏ"
+      mark_closed: "%success%▸ зᴀᴋᴘыᴛь ᴘᴇпᴏᴘᴛ"
+      delete_report: "%danger%▸ ʏдᴀлиᴛь ᴘᴇпᴏᴘᴛ"
+      back_to_list: "%muted%‹ ᴋ ᴄпиᴄᴋʏ"
+      teleport_to_reporter: "%primary%▸ ᴛп ᴋ ᴏᴛпᴘᴀʙиᴛᴇлю"
+      teleport_to_reported: "%accent%▸ ᴛп ᴋ ʜᴀᴘʏшиᴛᴇлю"
+      teleport_to_location: "%muted%▸ ᴛп ʜᴀ ᴍᴇᴄᴛᴏ"
+
   report_display:
-    item_name: "&6Репорт #%id%"
+    item_name: "%primary%ᴘᴇпᴏᴘᴛ %accent%#%id%"
     lore:
-      - "&7От кого: &f%reporter%"
-      - "&7На кого: &f%reported%"
-      - "&7Причина: &f%reason%"
-      - "&7Дата: &f%date%"
-      - "&7Статус: %status_color%%status%"
-      - "&7Обработал: &f%resolver%"
+      - "%muted%ᴏᴛ ᴋᴏгᴏ › %text%%reporter%"
+      - "%muted%ʜᴀ ᴋᴏгᴏ › %warning%%reported%"
+      - "%muted%пᴘичиʜᴀ › %text%%reason%"
+      - "%muted%дᴀᴛᴀ › %accent%%date%"
+      - "%muted%ᴋᴏᴏᴘд › %text%%location%"
+      - "%muted%ᴄᴛᴀᴛʏᴄ › %status_color%%status%"
+      - "%muted%ᴍᴏдᴇᴘ › %accent%%resolver%"
     status_format:
-      new: "&cНовый"
-      in_progress: "&eВ обработке"
-      closed: "&aЗакрыт"
-      
+      new: "%danger%ʜᴏʙый"
+      in_progress: "%warning%ʙ ᴘᴀбᴏᴛᴇ"
+      closed: "%success%зᴀᴋᴘыᴛ"
+
   folder_display:
     material: CHEST
-    item_name: "&eРепорты на: &b%player%"
+    item_name: "%primary%пᴀпᴋᴀ %muted%· %accent%%player%"
     lore:
-      - "&7Всего репортов: &b%count%"
-      - "&7Новых: &c%new_count%"
-      - "&7В обработке: &e%progress_count%"
-      - "&7Закрытых: &a%closed_count%"
+      - "%muted%ʙᴄᴇгᴏ ᴘᴇпᴏᴘᴛᴏʙ › %accent%%count%"
+      - "%muted%ʜᴏʙыx › %danger%%new_count%"
+      - "%muted%ʙ ᴘᴀбᴏᴛᴇ › %warning%%progress_count%"
+      - "%muted%зᴀᴋᴘыᴛыx › %success%%closed_count%"
       - ""
-      - "&eКликните, чтобы открыть"
+      - "%primary%▸ лᴋᴍ - ᴏᴛᴋᴘыᴛь"
 
 report_stats_gui:
-  title: "&8Статистика %moderator_name%"
+  title: "%primary%ᴄᴛᴀᴛиᴄᴛиᴋᴀ %muted%· %accent%%moderator_name%"
   info_item:
     material: BOOK
     slot: 13
-    name: "&bСтатистика модератора: &7%moderator_name%"
+    name: "%primary%ᴍᴏдᴇᴘᴀᴛᴏᴘ %muted%· %accent%%moderator_name%"
     lore:
-      - "&7Закрыто репортов: &f%closed_reports%"
-      - "&7Принято в работу: &f%in_progress_reports%"
-      - "&7Всего обработано: &f%total_reports%"
+      - "%muted%зᴀᴋᴘыᴛᴏ › %success%%closed_reports%"
+      - "%muted%ʙ ᴘᴀбᴏᴛᴇ › %warning%%in_progress_reports%"
+      - "%muted%ʙᴄᴇгᴏ › %accent%%total_reports%"
       - ""
-      - "&7Последнее взаимодействие: &f%last_interaction% (МСК)"
+      - "%muted%пᴏᴄлᴇдʜᴇᴇ › %text%%last_interaction%"
       - ""
-      - "&7Период: &f%period%"
-      - "&7Нажмите ЛКМ для смены периода"
+      - "%muted%пᴇᴘиᴏд › %primary%%period_name%"
+      - "%primary%▸ лᴋᴍ - ᴄᴍᴇʜиᴛь пᴇᴘиᴏд"
   background:
-    material: BLACK_STAINED_GLASS_PANE
-    name: "&8"
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
     slot: -1
   time_periods:
     all_time:
-      name: "За всё время"
-      format: "всё время"
+      name: "зᴀ ʙᴄё ʙᴘᴇᴍя"
+      format: "ʙᴄё ʙᴘᴇᴍя"
     month:
-      name: "За месяц"
-      format: "месяц"
+      name: "зᴀ ᴍᴇᴄяц"
+      format: "ᴍᴇᴄяц"
       days: 30
     week:
-      name: "За неделю"
-      format: "неделя"
+      name: "зᴀ ʜᴇдᴇлю"
+      format: "ʜᴇдᴇля"
       days: 7
     day:
-      name: "За день"
-      format: "день"
+      name: "зᴀ дᴇʜь"
+      format: "дᴇʜь"
       days: 1

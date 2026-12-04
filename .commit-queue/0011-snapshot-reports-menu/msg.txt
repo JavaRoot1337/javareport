@@ -1,0 +1,1 @@
+reuse entry snapshot inside reports menu

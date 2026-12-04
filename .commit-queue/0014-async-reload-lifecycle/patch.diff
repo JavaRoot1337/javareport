@@ -1,0 +1,79 @@
+diff --git a/src/main/java/ru/javaroot/JavaReports.java b/src/main/java/ru/javaroot/JavaReports.java
+index c78006c..4215790 100644
+--- a/src/main/java/ru/javaroot/JavaReports.java
++++ b/src/main/java/ru/javaroot/JavaReports.java
+@@ -2,6 +2,8 @@ package ru.javaroot;
+ 
+ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+ import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
++import org.bukkit.Bukkit;
++import org.bukkit.entity.Player;
+ import org.bukkit.plugin.java.JavaPlugin;
+ import ru.javaroot.cfg.Cfg;
+ import ru.javaroot.cfg.Msg;
+@@ -11,6 +13,7 @@ import ru.javaroot.cmd.ReportSysCmd;
+ import ru.javaroot.cmd.ReportsCmd;
+ import ru.javaroot.db.Db;
+ import ru.javaroot.db.RepRepo;
++import ru.javaroot.gui.SafeMenu;
+ import ru.javaroot.list.MenuList;
+ import ru.javaroot.plat.sched.Exec;
+ import ru.javaroot.rep.Cooldowns;
+@@ -20,10 +23,12 @@ import ru.javaroot.rep.RepSvc;
+ import java.io.File;
+ import java.sql.SQLException;
+ import java.util.List;
++import java.util.function.LongConsumer;
+ import java.util.logging.Level;
+ 
+ public final class JavaReports extends JavaPlugin {
+ 
++    private final Object reloadLock = new Object();
+     private volatile Cfg cfg;
+     private volatile Msg msg;
+ 
+@@ -62,7 +67,7 @@ public final class JavaReports extends JavaPlugin {
+         getServer().getPluginManager().registerEvents(new MenuList(), this);
+ 
+         ReportCmd reportCmd = new ReportCmd(() -> cfg, () -> msg, repSvc, notice, exec);
+-        ReportsCmd reportsCmd = new ReportsCmd(repSvc, notice, () -> msg, exec, this::reloadConfigs);
++        ReportsCmd reportsCmd = new ReportsCmd(repSvc, notice, () -> msg, exec, this::reloadConfigsAsync);
+         ReportSysCmd sysCmd = new ReportSysCmd(() -> cfg, () -> msg, repSvc, notice, exec);
+         ReportStatsCmd statsCmd = new ReportStatsCmd(repSvc, () -> msg);
+ 
+@@ -78,10 +83,19 @@ public final class JavaReports extends JavaPlugin {
+         getLogger().info("JavaReports включён");
+     }
+ 
+-    public void reloadConfigs() {
+-        this.cfg = Cfg.load(this);
+-        this.msg = Msg.load(this);
+-        startCleanupTask();
++    public void reloadConfigsAsync(LongConsumer onDone) {
++        long start = System.nanoTime();
++        exec.runAsync(() -> {
++            synchronized (reloadLock) {
++                this.cfg = Cfg.load(this);
++                this.msg = Msg.load(this);
++                exec.runGlobal(() -> {
++                    startCleanupTask();
++                    long ms = Math.max(0L, (System.nanoTime() - start) / 1_000_000L);
++                    onDone.accept(ms);
++                });
++            }
++        });
+     }
+ 
+     private void startCleanupTask() {
+@@ -104,6 +118,11 @@ public final class JavaReports extends JavaPlugin {
+ 
+     @Override
+     public void onDisable() {
++        for (Player p : Bukkit.getOnlinePlayers()) {
++            if (p.getOpenInventory().getTopInventory().getHolder() instanceof SafeMenu && Bukkit.isOwnedByCurrentRegion(p)) {
++                p.closeInventory();
++            }
++        }
+         if (cleanupTask != null) {
+             cleanupTask.cancel();
+             cleanupTask = null;

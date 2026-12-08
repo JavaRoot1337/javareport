@@ -62,10 +62,10 @@ public final class RepNotice {
         }
 
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!p.hasPermission(PERM_VIEW)) {
-                continue;
-            }
             exec.runEntity(p, () -> {
+                if (!p.isOnline() || !p.hasPermission(PERM_VIEW)) {
+                    return;
+                }
                 for (Component c : rendered) {
                     p.sendMessage(c);
                 }

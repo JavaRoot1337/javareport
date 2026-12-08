@@ -3,7 +3,7 @@ package ru.javaroot.plat.txt;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 import java.util.ArrayList;
@@ -14,12 +14,15 @@ import java.util.regex.Pattern;
 
 public final class Hex {
 
-    private static final MiniMessage MINI = MiniMessage.miniMessage();
+    private static final LegacyComponentSerializer AMPERSAND = LegacyComponentSerializer.builder()
+            .character('&')
+            .hexCharacter('#')
+            .hexColors()
+            .useUnusualXRepeatedCharacterHexFormat()
+            .build();
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
-    private static final Pattern AMP_HEX = Pattern.compile("&#([0-9a-fA-F]{6})");
-    private static final Pattern SHORT_HEX = Pattern.compile("&([0-9a-fA-F]{6})");
-    private static final Pattern BARE_HEX = Pattern.compile("(?<![<:])#([0-9a-fA-F]{6})");
-    private static final Pattern LEGACY_CODE = Pattern.compile("&([0-9a-fA-Fk-oK-OrR])");
+    private static final Pattern SHORT_HEX = Pattern.compile("(?<!&)&([0-9a-fA-F]{6})");
+    private static final Pattern HASH_HEX = Pattern.compile("(?<!&)#([0-9a-fA-F]{6})");
     private static final Pattern PALETTE_TOKEN = Pattern.compile("%([a-zA-Z0-9_-]+)%");
 
     private final Map<String, String> palette;
@@ -32,7 +35,7 @@ public final class Hex {
         if (raw == null || raw.isEmpty()) {
             return Component.empty();
         }
-        return MINI.deserialize(toMiniMessage(raw));
+        return AMPERSAND.deserialize(toLegacy(raw));
     }
 
     public Component parse(String tpl, Map<String, String> vars) {
@@ -40,7 +43,7 @@ public final class Hex {
     }
 
     public Component parse(String tpl, Map<String, String> vars, Map<String, String> literalVars) {
-        Component comp = parse(applyVars(tpl, vars));
+        Component comp = AMPERSAND.deserialize(applyVars(toLegacy(tpl), toLegacyVars(vars)));
         if (literalVars == null || literalVars.isEmpty()) {
             return comp;
         }
@@ -53,6 +56,17 @@ public final class Hex {
                     .build());
         }
         return comp;
+    }
+
+    private Map<String, String> toLegacyVars(Map<String, String> vars) {
+        if (vars == null || vars.isEmpty()) {
+            return Map.of();
+        }
+        Map<String, String> out = new java.util.HashMap<>(vars.size());
+        for (Map.Entry<String, String> entry : vars.entrySet()) {
+            out.put(entry.getKey(), toLegacy(entry.getValue()));
+        }
+        return out;
     }
 
     public Component parseItem(String tpl, Map<String, String> vars) {
@@ -94,15 +108,14 @@ public final class Hex {
         return res;
     }
 
-    public String toMiniMessage(String raw) {
+    public String toLegacy(String raw) {
         if (raw == null || raw.isEmpty()) {
             return "";
         }
         String text = replacePalette(raw);
-        text = AMP_HEX.matcher(text).replaceAll("<#$1>");
-        text = SHORT_HEX.matcher(text).replaceAll("<#$1>");
-        text = BARE_HEX.matcher(text).replaceAll("<#$1>");
-        return replaceLegacyCodes(text);
+        text = SHORT_HEX.matcher(text).replaceAll("&#$1");
+        text = HASH_HEX.matcher(text).replaceAll("&#$1");
+        return text;
     }
 
     private String replacePalette(String input) {
@@ -117,44 +130,5 @@ public final class Hex {
         }
         m.appendTail(out);
         return out.toString();
-    }
-
-    private static String replaceLegacyCodes(String input) {
-        Matcher m = LEGACY_CODE.matcher(input);
-        StringBuilder out = new StringBuilder(input.length());
-        while (m.find()) {
-            String tag = legacyTag(Character.toLowerCase(m.group(1).charAt(0)));
-            m.appendReplacement(out, Matcher.quoteReplacement(tag));
-        }
-        m.appendTail(out);
-        return out.toString();
-    }
-
-    private static String legacyTag(char code) {
-        return switch (code) {
-            case '0' -> "<black>";
-            case '1' -> "<dark_blue>";
-            case '2' -> "<dark_green>";
-            case '3' -> "<dark_aqua>";
-            case '4' -> "<dark_red>";
-            case '5' -> "<dark_purple>";
-            case '6' -> "<gold>";
-            case '7' -> "<gray>";
-            case '8' -> "<dark_gray>";
-            case '9' -> "<blue>";
-            case 'a' -> "<green>";
-            case 'b' -> "<aqua>";
-            case 'c' -> "<red>";
-            case 'd' -> "<light_purple>";
-            case 'e' -> "<yellow>";
-            case 'f' -> "<white>";
-            case 'k' -> "<obfuscated>";
-            case 'l' -> "<bold>";
-            case 'm' -> "<strikethrough>";
-            case 'n' -> "<underlined>";
-            case 'o' -> "<italic>";
-            case 'r' -> "<reset>";
-            default -> "";
-        };
     }
 }

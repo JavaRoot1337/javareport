@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -22,6 +23,7 @@ public final class Db {
     private final File dbFile;
     private final Logger log;
     private final ExecutorService exec;
+    private volatile boolean closed;
     private Connection conn;
 
     public Db(File dbFile, Logger log) {
@@ -111,13 +113,20 @@ public final class Db {
     }
 
     public <T> CompletableFuture<T> submit(SqlTask<T> task) {
-        return CompletableFuture.supplyAsync(() -> {
-            try {
-                return task.run(conn);
-            } catch (SQLException ex) {
-                throw new IllegalStateException("Ошибка SQLite запроса", ex);
-            }
-        }, exec);
+        if (closed || exec.isShutdown()) {
+            return CompletableFuture.failedFuture(new IllegalStateException("База данных закрыта"));
+        }
+        try {
+            return CompletableFuture.supplyAsync(() -> {
+                try {
+                    return task.run(conn);
+                } catch (SQLException ex) {
+                    throw new IllegalStateException("Ошибка SQLite запроса", ex);
+                }
+            }, exec);
+        } catch (RejectedExecutionException ex) {
+            return CompletableFuture.failedFuture(ex);
+        }
     }
 
     public CompletableFuture<Void> execute(SqlVoidTask task) {
@@ -128,9 +137,10 @@ public final class Db {
     }
 
     public void close() {
+        closed = true;
         exec.shutdown();
         try {
-            if (!exec.awaitTermination(5, TimeUnit.SECONDS)) {
+            if (!exec.awaitTermination(10, TimeUnit.SECONDS)) {
                 exec.shutdownNow();
             }
         } catch (InterruptedException ex) {

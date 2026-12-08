@@ -32,4 +32,9 @@ public final class Cooldowns {
     public void clear(UUID id) {
         until.remove(id);
     }
+
+    public void pruneExpired() {
+        long now = System.currentTimeMillis();
+        until.entrySet().removeIf(e -> e.getValue() <= now);
+    }
 }

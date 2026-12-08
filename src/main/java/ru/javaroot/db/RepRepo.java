@@ -120,15 +120,20 @@ public final class RepRepo {
         try (PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
+                UUID reporterId = parseUuid(rs.getString("reporter_id"));
+                UUID reportedId = parseUuid(rs.getString("reported_id"));
+                if (reporterId == null || reportedId == null) {
+                    continue;
+                }
                 String resIdRaw = rs.getString("resolver_id");
                 UUID resId = parseUuid(resIdRaw);
                 String world = rs.getString("world");
                 boolean hasLoc = world != null && !world.isBlank();
                 out.add(new Report(
                         rs.getInt("id"),
-                        UUID.fromString(rs.getString("reporter_id")),
+                        reporterId,
                         rs.getString("reporter_name"),
-                        UUID.fromString(rs.getString("reported_id")),
+                        reportedId,
                         rs.getString("reported_name"),
                         rs.getString("reason"),
                         rs.getLong("date"),

@@ -1,8 +1,10 @@
 package ru.javaroot.cfg;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
@@ -115,7 +117,7 @@ public final class Msg {
         this.playerNotFound = cfg.getString("messages.player.player_not_found", "%danger%ʀᴇᴘ %muted%│ %text%игᴘᴏᴋ %accent%%reported_player% %text%ʜᴇ ʜᴀйдᴇʜ");
         this.cooldown = cfg.getString("messages.player.cooldown_error", "%warning%ʀᴇᴘ %muted%│ %text%ждитᴇ %warning%%time_left% %text%ᴄᴇᴋ");
         this.reasonEmpty = cfg.getString("messages.player.reason_empty", "%danger%ʀᴇᴘ %muted%│ %text%ʏᴋᴀжиᴛᴇ пᴘичиʜʏ ᴘᴇпᴏᴘᴛᴀ");
-        this.reasonTooLong = cfg.getString("messages.player.reason_too_long", "%danger%ʀᴇᴘ %muted%│ %text%пᴘичиʜᴀ длᴀʜʜᴇᴇ %accent%%max% %text%ᴄиᴍʙᴏлᴏʙ");
+        this.reasonTooLong = cfg.getString("messages.player.reason_too_long", "%danger%ʀᴇᴘ %muted%│ %text%пᴘичиʜᴀ длиʜʜᴇᴇ %accent%%max% %text%ᴄиᴍʙᴏлᴏʙ");
 
         this.broadcast = List.copyOf(cfg.getStringList("messages.admin.new_report_broadcast"));
         this.consoleReport = cfg.getString("messages.admin.console_report", "[REP] %reporter% -> %reported_player%: %reason%");
@@ -222,15 +224,48 @@ public final class Msg {
     }
 
     public void send(CommandSender snd, String tpl) {
-        snd.sendMessage(hex.parse(tpl));
+        send(snd, tpl, Map.of(), Map.of());
     }
 
     public void send(CommandSender snd, String tpl, Map<String, String> vars) {
-        snd.sendMessage(hex.parse(tpl, vars));
+        send(snd, tpl, vars, Map.of());
     }
 
     public void send(CommandSender snd, String tpl, Map<String, String> vars, Map<String, String> literalVars) {
-        snd.sendMessage(hex.parse(tpl, vars, literalVars));
+        Component comp = hex.parse(tpl, vars, literalVars);
+        if (snd instanceof Player) {
+            snd.sendMessage(comp);
+            return;
+        }
+        String plain = PlainTextComponentSerializer.plainText().serialize(comp);
+        snd.sendMessage(Component.text(normalizeConsole(plain)));
+    }
+
+    public static String normalizeConsole(String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return "";
+        }
+        String prepared = raw.replace("\u0280\u1D07\u1D18", "rep");
+        StringBuilder sb = new StringBuilder(prepared.length());
+        for (int i = 0; i < prepared.length(); i++) {
+            char c = prepared.charAt(i);
+            sb.append(switch (c) {
+                case '\u1D00' -> 'а';
+                case '\u0299' -> 'в';
+                case '\u1D07' -> 'е';
+                case '\u1D0B' -> 'к';
+                case '\u1D0D' -> 'м';
+                case '\u029C' -> 'н';
+                case '\u1D0F' -> 'о';
+                case '\u1D18' -> 'р';
+                case '\u0280' -> 'r';
+                case '\u1D04' -> 'с';
+                case '\u1D1B' -> 'т';
+                case '\u028F' -> 'у';
+                default -> c;
+            });
+        }
+        return sb.toString();
     }
 
     public String plain(String tpl, Map<String, String> vars) {

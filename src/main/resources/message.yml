@@ -1,11 +1,11 @@
 palette:
-  primary: "#38BDF8"   # основной голубой
-  accent: "#BAE6FD"    # светло-голубой
-  text: "#F1F5F9"      # белый
-  muted: "#94A3B8"     # серо-голубой
-  success: "#34D399"   # мятный
-  warning: "#FBBF24"   # янтарный
-  danger: "#FB7185"    # коралловый
+  primary: "&#38BDF8"   # основной голубой
+  accent: "&#BAE6FD"    # светло-голубой
+  text: "&#F1F5F9"      # белый
+  muted: "&#94A3B8"     # серо-голубой
+  success: "&#34D399"   # мятный
+  warning: "&#FBBF24"   # янтарный
+  danger: "&#FB7185"    # коралловый
 
 messages:
   player:

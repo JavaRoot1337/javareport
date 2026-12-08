@@ -1,1 +1,0 @@
-format message palette with ampersand hex

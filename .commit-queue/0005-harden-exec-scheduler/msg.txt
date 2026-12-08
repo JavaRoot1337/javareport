@@ -1,1 +1,0 @@
-add shutdown and retired guards to scheduler

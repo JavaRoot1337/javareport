@@ -8,6 +8,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 
 public final class Exec {
@@ -19,15 +20,57 @@ public final class Exec {
     }
 
     public void runEntity(Entity ent, Runnable task) {
-        ent.getScheduler().run(plug, t -> task.run(), null);
+        runEntity(ent, task, null);
+    }
+
+    public void runEntity(Entity ent, Runnable task, Runnable retired) {
+        if (!plug.isEnabled()) {
+            if (retired != null) {
+                retired.run();
+            }
+            return;
+        }
+        try {
+            if (ent.getScheduler().run(plug, t -> {
+                if (plug.isEnabled()) {
+                    task.run();
+                }
+            }, retired) == null && retired != null) {
+                retired.run();
+            }
+        } catch (RejectedExecutionException | IllegalStateException ex) {
+            if (retired != null) {
+                retired.run();
+            }
+        }
     }
 
     public void runRegion(Location loc, Runnable task) {
-        Bukkit.getRegionScheduler().run(plug, loc, t -> task.run());
+        if (!plug.isEnabled()) {
+            return;
+        }
+        try {
+            Bukkit.getRegionScheduler().run(plug, loc, t -> {
+                if (plug.isEnabled()) {
+                    task.run();
+                }
+            });
+        } catch (RejectedExecutionException | IllegalStateException ignored) {
+        }
     }
 
     public void runGlobal(Runnable task) {
-        Bukkit.getGlobalRegionScheduler().run(plug, t -> task.run());
+        if (!plug.isEnabled()) {
+            return;
+        }
+        try {
+            Bukkit.getGlobalRegionScheduler().run(plug, t -> {
+                if (plug.isEnabled()) {
+                    task.run();
+                }
+            });
+        } catch (RejectedExecutionException | IllegalStateException ignored) {
+        }
     }
 
     public void runForSnd(CommandSender snd, Runnable task) {
@@ -39,13 +82,32 @@ public final class Exec {
     }
 
     public void runAsync(Runnable task) {
-        Bukkit.getAsyncScheduler().runNow(plug, t -> task.run());
+        if (!plug.isEnabled()) {
+            return;
+        }
+        try {
+            Bukkit.getAsyncScheduler().runNow(plug, t -> task.run());
+        } catch (RejectedExecutionException | IllegalStateException ignored) {
+        }
     }
 
     public ScheduledTask runAsyncTimer(Runnable task, long delaySec, long periodSec) {
-        return Bukkit.getAsyncScheduler().runAtFixedRate(
-                plug, t -> task.run(), delaySec, periodSec, TimeUnit.SECONDS
-        );
+        if (!plug.isEnabled()) {
+            return null;
+        }
+        long safeDelay = Math.max(1L, delaySec);
+        long safePeriod = Math.max(1L, periodSec);
+        try {
+            return Bukkit.getAsyncScheduler().runAtFixedRate(
+                    plug, t -> {
+                        if (plug.isEnabled()) {
+                            task.run();
+                        }
+                    }, safeDelay, safePeriod, TimeUnit.SECONDS
+            );
+        } catch (RejectedExecutionException | IllegalStateException ex) {
+            return null;
+        }
     }
 
     public void cancelAll() {

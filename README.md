@@ -32,6 +32,6 @@ Player report system with SQLite storage and GUI moderation for Paper and Folia 
 ./gradlew check build
 ```
 
-Output jar: `build/libs/JavaReports-<version>.jar`
+Output jar: `build/libs/JavaReports-26.2.1.jar`
 
 [Русская документация](READMERU.md)

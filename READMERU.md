@@ -32,6 +32,6 @@
 ./gradlew check build
 ```
 
-Готовый файл: `build/libs/JavaReports-<version>.jar`
+Готовый файл: `build/libs/JavaReports-26.2.1.jar`
 
 [English documentation](README.md)

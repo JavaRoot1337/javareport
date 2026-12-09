@@ -1,1 +1,0 @@
-add locked async reload and menu close
